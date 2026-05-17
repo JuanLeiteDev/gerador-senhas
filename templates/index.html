@@ -12,19 +12,42 @@
     </header>
     <main>
         <section id="formulario">
+            <h2 id="texto-form">Preencher formulário</h2>
             <form action="../static/script.js" autocomplete="off">
-                <div>
+                <div class="block-card">
                     <label for="ilen">Tamanho da senha</label>
                     <input type="number" name="len" id="ilen">
+                </div>
+                <div class="block-perguntas">
+                    <div class="block-card perguntas">
+                        <label for="imaiusc">Maiúsculas</label>
+                        <input type="checkbox" name="maiusc" id="imaiusc">
+                    </div>
+                    <div class="block-card perguntas">
+                        <label for="iminusc">Minúsculas</label>
+                        <input type="checkbox" name="minusc" id="iminusc">
+                    </div>
+                    <div class="block-card perguntas">
+                        <label for="inum">Números</label>
+                        <input type="checkbox" name="num" id="inum">
+                    </div>
+                    <div class="block-card perguntas">
+                        <label for="isimb">Símbolos</label>
+                        <input type="checkbox" name="simb" id="isimb"> 
+                    </div>
+                </div>
+                <div class="block-card botao">
+                    <input type="button" value="Gerar senha">
                 </div>
             </form>
         </section>
         <section id="resultado">
-
+            <h3>Resultado gerado</h3>
+            <input type="button" value="Copiar">
         </section>
     </main>
     <footer>
-
+        <p>Feito por <b>Juan Lucas Souza Leite</b></p>
     </footer>
 </body>
 </html>
