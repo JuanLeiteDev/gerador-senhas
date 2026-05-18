@@ -6,6 +6,9 @@
 }
 
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background-color: rgba(1, 11, 56, 0.9);
     color: white;
 }
@@ -23,6 +26,7 @@ h1 {
 
 /* ========== MAIN PRINCIPAL ========== */
 main {
+    flex: 1;
     color: white;
     border-radius: 10px;
     background-color: rgb(1, 11, 56);
@@ -153,9 +157,6 @@ span#erro {
 
 footer {
     padding: 5px;
-    position: absolute;
-    width: 100vw;
-    bottom: 0;
     background-color: orangered;
     color: white;
     text-align: center;

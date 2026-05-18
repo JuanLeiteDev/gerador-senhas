@@ -1,9 +1,11 @@
 function copia(){
-    const senha = document.getElementById("#senha");
+    const senha = document.getElementById("senha");
+    const msg = document.getElementById("mensagem-copia");
+
     navigator.clipboard.writeText(senha.innerText);
-    senha.style.borderColor = "chartreuse"
-    senha.style.color = "chartreuse"
-    senha.innerText = "Senha copiada!"
+    
+    msg.style.color = "orangered"
+    msg.innerText = "Senha copiada!"
 }
 
 function validaOpcoes(){

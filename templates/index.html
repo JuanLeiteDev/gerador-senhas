@@ -44,11 +44,12 @@
         <span id="erro"></span>
         <section id="resultado">
             {% if senha %}
-                <h3 id="#senha">{{ senha }}</h3>
+                <h3 id="senha">{{ senha }}</h3>
+                <input id="icopiar" type="button" value="Copiar" onclick="copia()">
+                <p id="mensagem-copia"></p>
             {% else %}
-                <h3 id="#senha">Nenhum resultado gerado</h3>
+                <h3 id="senha">Nenhum resultado gerado</h3>
             {% endif %}
-            <input id="icopiar" type="button" value="Copiar" onclick="copia()">
         </section>
     </main>
     <footer>
