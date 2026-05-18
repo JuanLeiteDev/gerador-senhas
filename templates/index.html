@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gerador de senhas automático</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
 </head>
 <body>
     <header>
@@ -12,19 +12,47 @@
     </header>
     <main>
         <section id="formulario">
-            <form action="../static/script.js" autocomplete="off">
-                <div>
+            <h2 id="texto-form">Preencher formulário</h2>
+            <form action="/enviar" method="post" autocomplete="off">
+                <div class="block-card">
                     <label for="ilen">Tamanho da senha</label>
                     <input type="number" name="len" id="ilen">
+                </div>
+                <div class="block-perguntas">
+                    <div class="block-card perguntas">
+                        <label for="imaiusc">Maiúsculas</label>
+                        <input type="checkbox" name="maiusc" id="imaiusc">
+                    </div>
+                    <div class="block-card perguntas">
+                        <label for="iminusc">Minúsculas</label>
+                        <input type="checkbox" name="minusc" id="iminusc">
+                    </div>
+                    <div class="block-card perguntas">
+                        <label for="inum">Números</label>
+                        <input type="checkbox" name="num" id="inum">
+                    </div>
+                    <div class="block-card perguntas">
+                        <label for="isimb">Símbolos</label>
+                        <input type="checkbox" name="simb" id="isimb"> 
+                    </div>
+                </div>
+                <div class="block-card botao">
+                    <input type="submit" value="Gerar senha">
                 </div>
             </form>
         </section>
         <section id="resultado">
-
+            {% if senha %}
+                <h3 id="#senha">{{ senha }}</h3>
+            {% else %}
+                <h3 id="#senha">Nenhum resultado gerado</h3>
+            {% endif %}
+            <input id="icopiar" type="button" value="Copiar" onclick="copia()">
         </section>
     </main>
     <footer>
-
+        <p>Feito por <b>Juan Lucas Souza Leite</b></p>
     </footer>
+    <script src="{{ url_for('static', filename='script.js')}}"></script>
 </body>
 </html>
