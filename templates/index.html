@@ -13,10 +13,10 @@
     <main>
         <section id="formulario">
             <h2 id="texto-form">Preencher formulário</h2>
-            <form action="/enviar" method="post" autocomplete="off">
+            <form id="meuFormulario" action="/enviar" method="post" autocomplete="off">
                 <div class="block-card">
-                    <label for="ilen">Tamanho da senha</label>
-                    <input type="number" name="len" id="ilen">
+                    <label id="label-len" for="ilen">Tamanho da senha</label>
+                    <input type="number" name="len" id="ilen" required min="6" max="64" value="12">
                 </div>
                 <div class="block-perguntas">
                     <div class="block-card perguntas">
@@ -37,10 +37,11 @@
                     </div>
                 </div>
                 <div class="block-card botao">
-                    <input type="submit" value="Gerar senha">
+                    <input type="button" value="Gerar senha" onclick="validaOpcoes()">
                 </div>
             </form>
         </section>
+        <span id="erro"></span>
         <section id="resultado">
             {% if senha %}
                 <h3 id="#senha">{{ senha }}</h3>

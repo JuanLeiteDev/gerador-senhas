@@ -32,6 +32,9 @@ def obter_senha():
     if(numeros): caracteres += string.digits
     if(simbolos): caracteres += string.punctuation
 
+    if(not caracteres):
+        return caracteres
+
     senha = ""
     for i in range(0, tamanho):
         senha += random.choice(caracteres)

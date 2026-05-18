@@ -113,11 +113,19 @@ div.block-card.botao > input:hover {
     color: white;
 }
 
+span#erro {
+    display: none;
+    color: red;
+}
+
 #resultado {
     margin: 50px 0;
 }
 
 #resultado > h3 {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    max-width: 100%;
     border-radius: 5px;
     margin: 10px 0;
     padding: 10px 0;
