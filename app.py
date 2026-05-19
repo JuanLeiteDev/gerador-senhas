@@ -2,33 +2,74 @@ from flask import Flask, render_template, request
 
 import string
 import secrets
+import json
 
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    historico = carregar_historio()
+    return render_template("index.html", historico=historico)
 
 @app.route("/enviar", methods=["POST"])
 def enviar():
-    senha = obter_senha()
-    return render_template("index.html", senha=senha)
 
-def obter_senha():
     tamanho = request.form.get("len")
-    maiusculas = (1 if request.form.get("maiusc") == "on" else 0)
-    minusculas = (1 if request.form.get("minusc") == "on" else 0) 
-    numeros = (1 if request.form.get("num") == "on" else 0) 
-    simbolos = (1 if request.form.get("simb") == "on" else 0) 
 
     if(not tamanho or not tamanho.isdigit()):
-        return "Tamanho inválido"
+        return None
 
     tamanho = int(tamanho)
 
     if(tamanho < 6 or tamanho > 64):
-        return "O tamanho deve estar entre 6 e 64"
+        return None
+    
+    maiusculas = (1 if request.form.get("maiusc") == "on" else 0)
+    minusculas = (1 if request.form.get("minusc") == "on" else 0) 
+    numeros = (1 if request.form.get("num") == "on" else 0) 
+    simbolos = (1 if request.form.get("simb") == "on" else 0)
 
+    senha = obter_senha(tamanho, maiusculas, minusculas, numeros, simbolos)
+    if not senha: return None
+
+    forca = calcular_forca(tamanho, maiusculas, minusculas, numeros, simbolos)
+
+    nova_senha = {
+        "senha": str(senha),
+        "tamanho": str(len(senha)),
+        "forca": str(forca)
+    }
+    historico = carregar_historio()
+    historico.append(nova_senha)
+    salvar_historico(historico)
+
+    return render_template("index.html", senha=senha, forca=forca, historico=historico)
+
+def carregar_historio():
+    try:
+        with open("historico.json", "r", encoding="UTF-8") as file:
+            return json.load(file)
+    except Exception:
+        return []
+    
+def salvar_historico(historio):
+    with open("historico.json", "w", encoding="UTF-8") as file:
+        json.dump(historio, file, indent=4, ensure_ascii=False)
+
+def calcular_forca(tamanho, maiusculas, minusculas, numeros, simbolos) -> str:
+    pontos = 0
+    if tamanho >= 20: pontos += 2
+    elif tamanho >= 8: pontos += 1
+    if maiusculas: pontos += 1
+    if minusculas: pontos += 1
+    if numeros: pontos += 1
+    if simbolos: pontos += 1
+
+    if pontos <= 2: return "Fraca"
+    if pontos <= 4: return "Média"
+    return "Forte"
+
+def obter_senha(tamanho, maiusculas, minusculas, numeros, simbolos) -> str | None: 
     caracteres = ""
     if(maiusculas): caracteres += string.ascii_uppercase
     if(minusculas): caracteres += string.ascii_lowercase
@@ -36,7 +77,7 @@ def obter_senha():
     if(simbolos): caracteres += "!@#$%&*?"
 
     if(not caracteres):
-        return "Selecione pelo menos um tipo de caractere"
+        return None
 
     senha = ""
     for i in range(0, tamanho):
