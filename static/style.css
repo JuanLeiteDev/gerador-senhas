@@ -6,6 +6,9 @@
 }
 
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background-color: rgba(1, 11, 56, 0.9);
     color: white;
 }
@@ -23,6 +26,7 @@ h1 {
 
 /* ========== MAIN PRINCIPAL ========== */
 main {
+    flex: 1;
     color: white;
     border-radius: 10px;
     background-color: rgb(1, 11, 56);
@@ -30,11 +34,7 @@ main {
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
     margin: 20px;
     padding: 15px;
-    height: 80vh;
-}
-
-#texto-form {
-    margin-bottom: 10px;
+    min-height: 80vh;
 }
 
 /* ========== PERGUNTAS CARD ========== */
@@ -113,15 +113,85 @@ div.block-card.botao > input:hover {
     color: white;
 }
 
+span#erro {
+    display: none;
+    color: red;
+}
+
 #resultado {
     margin: 50px 0;
 }
 
 #resultado > h3 {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    max-width: 100%;
     border-radius: 5px;
     margin: 10px 0;
     padding: 10px 0;
     border: 1px solid white;
+}
+
+/* ====== MEDIDOR ====== */
+
+#resultado .medidor {
+    display: none;
+    margin-top: -8px;
+    flex-flow: row nowrap;
+    justify-content: start;
+    align-content: center;
+    margin-bottom: 10px;
+}
+
+.medidor p#forca {
+    display: inline-block;
+    margin-right: 5px;
+    font-size: 0.9rem;
+}
+
+.medidor .barra {
+    margin-top: 1px;
+    display: none;
+    align-self: center;
+    height: 0.45rem;
+    width: 80px;
+    border-radius: 5px;
+    margin-right: 2px;
+}
+
+p#forca.fraca {
+    color: rgb(255, 0, 0);
+}
+
+p#forca.media {
+    color: rgb(255, 255, 0);
+}
+
+p#forca.forte {
+    color: rgb(0, 255, 0);
+}
+
+.barra.ativa {
+    display: block;
+}
+
+.barra.ativa.fraca {
+    border: 1px solid red;
+    background-color: rgb(134, 9, 9);
+}
+
+.barra.ativa.media {
+    border: 1px solid yellow;
+    background-color: rgb(163, 163, 4);
+}
+
+.barra.ativa.forte {
+    border: 1px solid rgb(0, 255, 0);
+    background-color: rgb(0, 119, 0);
+}
+
+p#mensagem-copia {
+    margin: 5px;
 }
 
 #resultado > input {
@@ -143,11 +213,16 @@ div.block-card.botao > input:hover {
     color: white;
 }
 
+#historico ul {
+    list-style-type: none;
+}
+
+#historico ul li {
+    margin: 5px;
+}
+
 footer {
     padding: 5px;
-    position: absolute;
-    width: 100vw;
-    bottom: 0;
     background-color: orangered;
     color: white;
     text-align: center;

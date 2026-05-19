@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,11 +12,10 @@
     </header>
     <main>
         <section id="formulario">
-            <h2 id="texto-form">Preencher formulário</h2>
-            <form action="/enviar" method="post" autocomplete="off">
+            <form id="meuFormulario" action="/enviar" method="post" autocomplete="off">
                 <div class="block-card">
-                    <label for="ilen">Tamanho da senha</label>
-                    <input type="number" name="len" id="ilen">
+                    <label id="label-len" for="ilen">Tamanho da senha</label>
+                    <input type="number" name="len" id="ilen" required min="6" max="64" value="12">
                 </div>
                 <div class="block-perguntas">
                     <div class="block-card perguntas">
@@ -37,17 +36,42 @@
                     </div>
                 </div>
                 <div class="block-card botao">
-                    <input type="submit" value="Gerar senha">
+                    <input type="button" value="Gerar senha" onclick="validaOpcoes()">
                 </div>
             </form>
         </section>
+        <span id="erro"></span>
         <section id="resultado">
             {% if senha %}
-                <h3 id="#senha">{{ senha }}</h3>
+                <h3 id="senha">{{ senha }}</h3>
+                <div class="medidor" data-forca="{{ forca }}">
+                    <p id="forca">{{ forca }}</p>
+                    <div class="barra"></div>
+                    <div class="barra"></div>
+                    <div class="barra"></div>
+                </div>
+                <input id="icopiar" type="button" value="Copiar" onclick="copia()">
+                <p id="mensagem-copia"></p>
             {% else %}
-                <h3 id="#senha">Nenhum resultado gerado</h3>
+                <h3 id="senha">Nenhum resultado gerado</h3>
             {% endif %}
-            <input id="icopiar" type="button" value="Copiar" onclick="copia()">
+        </section>
+        <section id="historico">
+            <h2>Últimas senhas geradas</h2>
+        
+            {% if historico %}
+                <ul>
+                    {% for item in historico %}
+                        <li>
+                            <strong>{{ item.senha }}</strong>
+                            <span>{{ item.tamanho }} caracteres</span>
+                            <span>{{ item.forca }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nenhuma senha no histórico.</p>
+            {% endif %}
         </section>
     </main>
     <footer>
