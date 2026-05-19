@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,10 +57,20 @@
             {% endif %}
         </section>
         <section id="historico">
+            <h2>Últimas senhas geradas</h2>
+        
             {% if historico %}
-                <p>Tem histórico</p>
+                <ul>
+                    {% for item in historico %}
+                        <li>
+                            <strong>{{ item.senha }}</strong>
+                            <span>{{ item.tamanho }} caracteres</span>
+                            <span>{{ item.forca }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
             {% else %}
-                <p>Não tem histórico</p>
+                <p>Nenhuma senha no histórico.</p>
             {% endif %}
         </section>
     </main>

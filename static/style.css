@@ -34,7 +34,7 @@ main {
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
     margin: 20px;
     padding: 15px;
-    height: 80vh;
+    min-height: 80vh;
 }
 
 /* ========== PERGUNTAS CARD ========== */
@@ -137,7 +137,7 @@ span#erro {
 #resultado .medidor {
     display: none;
     margin-top: -8px;
-    flex-flow: row, nowrap;
+    flex-flow: row nowrap;
     justify-content: start;
     align-content: center;
     margin-bottom: 10px;
@@ -211,6 +211,14 @@ p#mensagem-copia {
     background-color: rgb(255, 68, 0);
     border-color: white;
     color: white;
+}
+
+#historico ul {
+    list-style-type: none;
+}
+
+#historico ul li {
+    margin: 5px;
 }
 
 footer {

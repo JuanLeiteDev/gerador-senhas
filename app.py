@@ -8,7 +8,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    historico = carregar_historio()
+    historico = carregar_historico()
     return render_template("index.html", historico=historico)
 
 @app.route("/enviar", methods=["POST"])
@@ -17,12 +17,12 @@ def enviar():
     tamanho = request.form.get("len")
 
     if(not tamanho or not tamanho.isdigit()):
-        return None
+        return render_template("index.html", historico=carregar_historico())
 
     tamanho = int(tamanho)
 
     if(tamanho < 6 or tamanho > 64):
-        return None
+        return render_template("index.html", historico=carregar_historico())
     
     maiusculas = (1 if request.form.get("maiusc") == "on" else 0)
     minusculas = (1 if request.form.get("minusc") == "on" else 0) 
@@ -30,7 +30,7 @@ def enviar():
     simbolos = (1 if request.form.get("simb") == "on" else 0)
 
     senha = obter_senha(tamanho, maiusculas, minusculas, numeros, simbolos)
-    if not senha: return None
+    if not senha: return render_template("index.html", historico=carregar_historico())
 
     forca = calcular_forca(tamanho, maiusculas, minusculas, numeros, simbolos)
 
@@ -39,22 +39,22 @@ def enviar():
         "tamanho": str(len(senha)),
         "forca": str(forca)
     }
-    historico = carregar_historio()
-    historico.append(nova_senha)
-    salvar_historico(historico)
+    historico = carregar_historico()
+    historico.insert(0, nova_senha)
+    salvar_historico(historico[:5])
 
     return render_template("index.html", senha=senha, forca=forca, historico=historico)
 
-def carregar_historio():
+def carregar_historico():
     try:
         with open("historico.json", "r", encoding="UTF-8") as file:
             return json.load(file)
     except Exception:
         return []
     
-def salvar_historico(historio):
+def salvar_historico(historico):
     with open("historico.json", "w", encoding="UTF-8") as file:
-        json.dump(historio, file, indent=4, ensure_ascii=False)
+        json.dump(historico, file, indent=4, ensure_ascii=False)
 
 def calcular_forca(tamanho, maiusculas, minusculas, numeros, simbolos) -> str:
     pontos = 0
